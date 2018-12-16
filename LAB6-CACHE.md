@@ -78,7 +78,7 @@ TEST_CSIM_RESULTS=27
 
 - 主要用到的优化手段在chapter5,chapter6当中有提及，包括code motion, loop unrolling, blocking等。
 
-- cache lab是performace lab的替代，早先MCU是用performance lab作为assignment，特别是优化这个部分可以参考7Performance lab。
+- cache lab是performace lab的替代，早先CMU是用performance lab作为assignment，特别是优化这个部分可以参考7Performance lab。
 
 ### 分析及实现
 - 首先，这个优化是针对一个特定的高速缓存大小(s = 5, E = 1, b = 5)。
