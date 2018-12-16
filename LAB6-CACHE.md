@@ -69,7 +69,7 @@ TEST_CSIM_RESULTS=27
 - 官方文档建议采用getopt.h解析命令行参数，初步实现时没有注意到这一点，采用了原始的字符串比较，后面有时间可以adopt这个建议。
 
 
-##Part B: Optimizing Matrix Transpose
+## Part B: Optimizing Matrix Transpose
 
 ### 分析
 - 这个部分主要是根据缓存命中的特性对矩阵转置函数做优化， B=transpose of A。
