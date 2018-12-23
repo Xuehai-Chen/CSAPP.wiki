@@ -1,6 +1,6 @@
-#Writing Your Own Unix Shell
+# Writing Your Own Unix Shell
 
-##说明
+## 说明
 
 - 这个lab的主要任务是编写一个shell程序，实现基本的shell功能，包括：
 1. 提供内置的job控制指令(jobs, bg <job>, fg <job>)，以及退出(quit)。
