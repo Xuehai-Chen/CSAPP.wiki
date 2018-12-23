@@ -6,13 +6,14 @@
 1. 提供内置的job控制指令(jobs, bg <job>, fg <job>)，以及退出(quit)。
 2. 除了上述四个指令以外，其他命令以运行相应的可执行文件的形式执行。
 3. 内置的四个指令直接在shell进程中执行，其他指令通过fork子进程的方式执行。
-4. shell进程需要维护一个全局的job列表，管理其中job的休眠、运行、终止后的回收。
 
--  这个lab的重点和难点在于并发进程的控制，包括信号发送、信号接收、信号处理和进程状态维护。
+- 同时，这个shell需要提供job control的能力。shell进程需要维护一个全局的job列表，管理其中job的运行、休眠、终止后的回收。
 
--  要做好上述几个环节的处理，必须认真阅读并理解第八章异常控制流的相关内容。引用lab指南的原话就是"Read every word of Chapter 8 (Exceptional Control Flow) in your textbook."。
+- 这个lab的重点和难点在于并发进程的控制，包括信号发送、信号接收、信号处理和进程状态维护。
 
--  要注意的一点是，本shell将来也会在linux内置的shell中作为一个子进程运行，因此要注意进程树、进程组和信号的关系。
+- 要做好上述几个环节的处理，必须认真阅读并理解第八章异常控制流的相关内容。引用lab指南的原话就是"Read every word of Chapter 8 (Exceptional Control Flow) in your textbook."。
+
+- 要注意的一点是，本shell将来也会在linux内置的shell中作为一个子进程运行，因此要注意进程树、进程组和信号的关系。
 
 ## 分析与实现
 - tsh.c中已提供shell程序的框架代码，需要完成的是eval、builtin cmd、do bgfg、waitfg、sigchld handler、sigint handler、sigtstp handler七个函数实现。
@@ -120,6 +121,7 @@ int builtin_cmd(char **argv) {
 - 利用系统调用kill向某个已停止的job发送SIGCONT信号，将其唤醒。
 - 对于bg，在全局jobs数组中将该job唤醒，并将其state设为BG。
 - 对于fg，在全局jobs数组中将该job唤醒，将其state设为FG， 并调用waitfg等待其结束。
+- 特别要注意的是kill系统调用的第一个参数pid为负数的话，表示将该发送给|pid|所在进程组的每一个进程。由于这里的job有可能fork多个子进程来执行任务，因此调用kill时传入参数-pid。
 ```c
 /* 
  * do_bgfg - Execute the builtin bg and fg commands
