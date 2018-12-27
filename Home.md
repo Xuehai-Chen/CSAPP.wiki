@@ -1,5 +1,6 @@
 Welcome to the CSAPP wiki!
 
+* [Labs Environment Configuration](Labs-Environment-Configuration)
 
 * [LAB6-CACHE](LAB6-CACHE)
 
