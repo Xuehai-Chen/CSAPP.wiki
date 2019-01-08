@@ -5,3 +5,5 @@ Welcome to the CSAPP wiki!
 * [LAB6-CACHE](LAB6-CACHE)
 
 * [LAB8-SHELL](LAB8-SHELL)
+
+* [LAB9-MALLOC](LAB9-MALLOC)
